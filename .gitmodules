@@ -1,0 +1,3 @@
+[submodule "ansible/linux-server-hardening"]
+	path = ansible/linux-server-hardening
+	url = git@github.com:ajotony/linux-server-hardening.git
