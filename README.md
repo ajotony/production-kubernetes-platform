@@ -21,9 +21,10 @@ The state bucket name in `terraform/versions.tf` is specific to my account; chan
 ```bash
 cd bootstrap && terraform init && terraform apply && cd ../terraform
 # expects a public key at ~/.ssh/production-kubernetes-platform/aws-k8s.pub
+MY_CIDR="203.0.113.10/32"   # replace with your public IP
 terraform init
-terraform plan  -var ssh_allowed_cidr=<your ip>/32
-terraform apply -var ssh_allowed_cidr=<your ip>/32
+terraform plan  -var "ssh_allowed_cidr=$MY_CIDR"
+terraform apply -var "ssh_allowed_cidr=$MY_CIDR"
 ```
 
 The default instance type (`m7i-flex.large`) is billed while it runs. Destroy it when you finish.
